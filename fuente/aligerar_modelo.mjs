@@ -1,0 +1,10 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+import {weld,simplify,textureCompress,meshopt,prune,dedup} from '@gltf-transform/functions';
+import {MeshoptEncoder,MeshoptDecoder,MeshoptSimplifier} from 'meshoptimizer';import sharp from 'sharp';
+await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready,MeshoptSimplifier.ready]);
+const [,,src,out,ratio,tex,q]=process.argv;
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+const d=await io.read(src);for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives())p.setAttribute('NORMAL',null);
+await d.transform(weld(),simplify({simplifier:MeshoptSimplifier,ratio:+ratio,error:0.0001,lockBorder:true}),textureCompress({encoder:sharp,targetFormat:'webp',resize:[+tex,+tex],quality:+q}),prune(),dedup(),meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeTexcoord:14}));
+let f=0;for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives())f+=p.getIndices().getCount()/3;
+await io.write(out,d);console.log(out,'caras',f);

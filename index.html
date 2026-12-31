@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemelo digital del acantilado, km 7,1 a 7,4</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1d2226;color:#eef0ee;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+#cab{position:fixed;left:16px;top:14px;max-width:min(420px,calc(100vw - 32px));pointer-events:none;background:#12161acc;border-radius:8px;padding:10px 14px}
+h1{font-size:18px;font-weight:600;margin:0}#cab p{margin:2px 0 0;color:#c5cbc8;font-size:13px}
+#barra{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;background:#12161aee;padding:6px;border-radius:8px;max-width:calc(100vw - 16px)}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:5px;padding:9px 13px;cursor:pointer;white-space:nowrap}
+button:hover{background:#2c343a}button[aria-pressed=true]{background:#e0b04a;color:#1b1605}button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:2px solid #e0b04a;outline-offset:1px}
+#datos{position:fixed;right:16px;top:14px;width:290px;background:#12161aee;border-radius:8px;padding:12px 14px;font-size:13px}
+#datos b{color:#e0b04a}#datos div+div{margin-top:8px}#datos .n{font-variant-numeric:tabular-nums;user-select:text}
+#datos small{display:block;margin-top:9px;color:#a9b1ad}
+#carga{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:20px;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:640px){#datos{top:auto;bottom:76px;left:8px;right:8px;width:auto}#barra button{padding:9px 9px;font-size:13px}}
+</style></head><body>
+<div id="cab"><h1>Acantilado, km 7,1 a 7,4</h1><p>Relevado el 19/12/2026. Arrastrá para girar, rueda para acercar, botón derecho para desplazar.</p></div>
+<div id="datos" hidden></div><div id="carga">Cargando el modelo…</div>
+<div id="barra"><button id="inicio">Inicio</button><button id="frente">De frente</button><button id="medir" aria-pressed="false">Medir</button><button id="detalle" aria-pressed="false">Más detalle</button></div>
+<script src="visor.js"></script></body></html>
